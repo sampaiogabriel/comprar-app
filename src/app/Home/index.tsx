@@ -1,4 +1,4 @@
-import { View, Image, TouchableOpacity, Text } from 'react-native';
+import { View, Image, TouchableOpacity, Text, ScrollView, FlatList } from 'react-native';
 import { styles } from './styles';
 import { Button } from '@/components/Button';
 import { Input } from '@/components/Input';
@@ -8,6 +8,22 @@ import { Item } from '@/components/Item';
 
 const FILTER_STATUS: FilterStatus[] = [
   FilterStatus.DONE, FilterStatus.PENDING
+]
+
+const ITEMS = [
+  {
+    id: "1",
+    status: FilterStatus.DONE,
+    description: "Comprar 1 pacote de café"
+  },{
+    id: "2",
+    status: FilterStatus.PENDING,
+    description: "Comprar 2 pacote de arroz"
+  },{
+    id: "3",
+    status: FilterStatus.DONE,
+    description: "Comprar ovos"
+  },
 ]
 
 export function Home() {
@@ -31,14 +47,21 @@ export function Home() {
           </TouchableOpacity>
         </View>
 
-        <Item 
-          data={{
-            status: FilterStatus.PENDING,
-            description: 'Café'
-          }}
-          onStatus={() => console.log('show status')}
-          onRemove={() => console.log('on removing')}
-        />
+        <FlatList 
+          data={ITEMS}
+          keyExtractor={item => item.id} 
+          showsVerticalScrollIndicator={false} 
+          ItemSeparatorComponent={() => <View style={styles.separator} />}
+          contentContainerStyle={styles.listContent}
+          ListEmptyComponent={() => <Text style={styles.empty}>Nenhum item aqui</Text>}
+          renderItem={({item}) => (
+            <Item
+                data={item}
+                onStatus={() => console.log('show status')}
+                onRemove={() => console.log('on removing')}
+              />
+            )} 
+          />
       </View>
     </View>
   );

@@ -4,6 +4,7 @@ import { Button } from '@/components/Button';
 import { Input } from '@/components/Input';
 import { Filter } from '@/components/Filter';
 import { FilterStatus } from '@/types/FilterStatus';
+import { Item } from '@/components/Item';
 
 const FILTER_STATUS: FilterStatus[] = [
   FilterStatus.DONE, FilterStatus.PENDING
@@ -29,6 +30,15 @@ export function Home() {
             <Text style={styles.clearText}>Limpar</Text>
           </TouchableOpacity>
         </View>
+
+        <Item 
+          data={{
+            status: FilterStatus.PENDING,
+            description: 'Café'
+          }}
+          onStatus={() => console.log('show status')}
+          onRemove={() => console.log('on removing')}
+        />
       </View>
     </View>
   );

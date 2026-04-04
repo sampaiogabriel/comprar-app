@@ -32,8 +32,18 @@ async function save(items: ItemStorage[]): Promise<void> {
   }
 }
 
+async function add(newItem: ItemStorage): Promise<ItemStorage[]> {
+  const items = await get();
+  const updatedItems = [...items, newItem];
+
+  await save(updatedItems);
+
+  return updatedItems;
+}
+
 export const itemsStorage = {
   get,
   getByStatus,
   save,
+  add,
 };

@@ -1,35 +1,33 @@
-import {View, Text, TouchableOpacity} from "react-native";
-import { Trash2 } from "lucide-react-native";
+import { View, Text, TouchableOpacity } from 'react-native';
+import { Trash2 } from 'lucide-react-native';
 
-import { styles } from "./styles";
-import { StatusIcon } from "../StatusIcon";
-import { FilterStatus } from "@/types/FilterStatus";
+import { styles } from './styles';
+import { StatusIcon } from '../StatusIcon';
+import { FilterStatus } from '@/types/FilterStatus';
 
 type ItemData = {
-  status: FilterStatus,
-  description: string
-}
+  status: FilterStatus;
+  description: string;
+};
 
 type Props = {
-  data: ItemData,
-  onRemove: () => void,
-  onStatus: () => void
-}
+  data: ItemData;
+  onRemove: () => void;
+  onStatus: () => void;
+};
 
-export function Item({data, onStatus, onRemove}: Props ){
+export function Item({ data, onStatus, onRemove }: Props) {
   return (
     <View style={styles.container}>
       <TouchableOpacity activeOpacity={0.8} onPress={onStatus}>
         <StatusIcon status={data.status} />
       </TouchableOpacity>
 
-      <Text style={styles.description}>
-        {data.description}
-      </Text>
+      <Text style={styles.description}>{data.description}</Text>
 
       <TouchableOpacity>
         <Trash2 size={18} color="#828282" onPress={onRemove} />
       </TouchableOpacity>
     </View>
-  )
+  );
 }

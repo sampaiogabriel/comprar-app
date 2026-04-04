@@ -88,6 +88,16 @@ export function Home() {
     }
   }
 
+  async function handleToggleItemStatus(id: string) {
+    try {
+      await itemsStorage.toggleStatus(id);
+      await itemsByStatus();
+    } catch (error) {
+      console.error(error);
+      Alert.alert('Error', 'Não foi possível atualizar o status');
+    }
+  }
+
   useEffect(() => {
     itemsByStatus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -134,7 +144,7 @@ export function Home() {
           renderItem={({ item }) => (
             <Item
               data={item}
-              onStatus={() => console.log('show status')}
+              onStatus={() => handleToggleItemStatus(item.id)}
               onRemove={() => handleRemove(item.id)}
             />
           )}

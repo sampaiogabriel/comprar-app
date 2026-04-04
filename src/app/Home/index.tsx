@@ -1,4 +1,11 @@
-import { View, Image, TouchableOpacity, Text, FlatList } from 'react-native';
+import {
+  View,
+  Image,
+  TouchableOpacity,
+  Text,
+  FlatList,
+  Alert,
+} from 'react-native';
 import { useState } from 'react';
 import { styles } from './styles';
 import { Button } from '@/components/Button';
@@ -9,34 +16,35 @@ import { Item } from '@/components/Item';
 
 const FILTER_STATUS: FilterStatus[] = [FilterStatus.PENDING, FilterStatus.DONE];
 
-const ITEMS = [
-  {
-    id: '1',
-    status: FilterStatus.DONE,
-    description: 'Comprar 1 pacote de café',
-  },
-  {
-    id: '2',
-    status: FilterStatus.PENDING,
-    description: 'Comprar 2 pacote de arroz',
-  },
-  {
-    id: '3',
-    status: FilterStatus.DONE,
-    description: 'Comprar ovos',
-  },
-];
-
 export function Home() {
   const [filter, setFilter] = useState(FilterStatus.PENDING);
+  const [description, setDescription] = useState('');
+  const [items, setItems] = useState<any>([]);
+
+  function handleAdd() {
+    if (!description.trim()) {
+      return Alert.alert('Adicionar', 'Informe a descrição para adicionar');
+    }
+
+    const newItem = {
+      id: Math.random().toString(36).substring(2),
+      description,
+      status: FilterStatus.PENDING,
+    };
+
+    setItems(prevState => [...prevState, newItem]);
+  }
 
   return (
     <View style={styles.container}>
       <Image style={styles.logo} source={require('@/assets/logo.png')} />
 
       <View style={styles.form}>
-        <Input placeholder="O que você precisa comprar?" />
-        <Button title="Entrar" />
+        <Input
+          placeholder="O que você precisa comprar?"
+          onChangeText={setDescription}
+        />
+        <Button title="Adicionar" onPress={handleAdd} />
       </View>
 
       <View style={styles.content}>
@@ -56,7 +64,7 @@ export function Home() {
         </View>
 
         <FlatList
-          data={ITEMS}
+          data={items}
           keyExtractor={item => item.id}
           showsVerticalScrollIndicator={false}
           ItemSeparatorComponent={() => <View style={styles.separator} />}

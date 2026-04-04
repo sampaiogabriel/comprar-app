@@ -42,6 +42,17 @@ export function Home() {
     );
 
     setDescription('');
+    setFilter(FilterStatus.PENDING);
+  }
+
+  async function handleRemove(id: string) {
+    try {
+      await itemsStorage.remove(id);
+      await itemsByStatus();
+    } catch (error) {
+      console.error(error);
+      Alert.alert('Remover', 'Não foi possível remover o item');
+    }
   }
 
   async function itemsByStatus() {
@@ -101,7 +112,7 @@ export function Home() {
             <Item
               data={item}
               onStatus={() => console.log('show status')}
-              onRemove={() => console.log('on removing')}
+              onRemove={() => handleRemove(item.id)}
             />
           )}
         />
